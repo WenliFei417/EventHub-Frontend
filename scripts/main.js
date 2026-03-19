@@ -162,7 +162,7 @@
         activeBtn("nearby-btn");
         showLoadingMessage("Loading nearby items...");
         try {
-            const url = `https://eventhub-api.onrender.com/search?user_id=${encodeURIComponent(
+            const url = `https://eventhub-api-hers.onrender.com/search?user_id=${encodeURIComponent(
                 USER_ID
             )}&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}`;
             const items = await httpGetJSON(url);
@@ -183,7 +183,7 @@
         activeBtn("fav-btn");
         showLoadingMessage("Loading favorite items...");
         try {
-            const url = `https://eventhub-api.onrender.com/history?user_id=${encodeURIComponent(USER_ID)}`;
+            const url = `https://eventhub-api-hers.onrender.com/history?user_id=${encodeURIComponent(USER_ID)}`;
             const items = await httpGetJSON(url);
             if (!items || items.length === 0) {
                 showWarningMessage("No favorite item.");
@@ -202,7 +202,7 @@
         activeBtn("recommend-btn");
         showLoadingMessage("Loading recommended items...");
         try {
-            const url = `https://eventhub-api.onrender.com/recommendation?user_id=${encodeURIComponent(
+            const url = `https://eventhub-api-hers.onrender.com/recommendation?user_id=${encodeURIComponent(
                 USER_ID
             )}&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}`;
             const items = await httpGetJSON(url);
@@ -222,7 +222,7 @@
     async function changeFavoriteItem(itemId, nextFavorite) {
         const method = nextFavorite ? "POST" : "DELETE";
         try {
-            const res = await httpSendJSON(method, "https://eventhub-api.onrender.com/history", {
+            const res = await httpSendJSON(method, "https://eventhub-api-hers.onrender.com/history", {
                 user_id: USER_ID,
                 favorite: [itemId],
             });
